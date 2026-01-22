@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 900px;
+    }
+
+    .card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(.4,.2,.2,1);
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .front {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .back {
+      background: #fff;
+      color: #ff4f81;
+      transform: rotateY(180deg);
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .shuffle-btn {
+      position: fixed;
+      bottom: 25px;
+      padding: 14px 26px;
+      border-radius: 30px;
+      border: none;
+      background: #fff;
+      color: #ff4f81;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="cardContainer"></div>
+
+  <button class="shuffle-btn" onclick="shuffleCards()">Shuffle Messages 💌</button>
+
+  <script>
+    const messages = [
+      "Every time I see you, my heart forgets how to behave.",
+      "You are my favorite thought in every quiet moment.",
+      "With you, even ordinary days feel magical.",
+      "ms. Rasmalai, Tum saath ho toh har din thoda aur special lagta hai.",
+      "If love had a face, it would look like you.",
+      "Tum mere liye Valentine nahi, har din ka pyar ho.",
+      "I fall for you a little more every single day.",
+      "Life feels softer, warmer, better with you.",
+      "My heart chose you before my mind understood.",
+      "Will you be my Valentine? ❤️"
+    ];
+
+    const container = document.getElementById('cardContainer');
+
+    function createCards() {
+      container.innerHTML = '';
+      messages.forEach((msg, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-inner">
+            <div class="card-face front">Tap me 💖</div>
+            <div class="card-face back">${msg}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          card.classList.toggle('flipped');
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function shuffleCards() {
+      for (let i = messages.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [messages[i], messages[j]] = [messages[j], messages[i]];
+      }
+      createCards();
+    }
+
+    createCards();
+  </script>
+
+</body>
+</html>
